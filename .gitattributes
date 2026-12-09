@@ -1,0 +1,21 @@
+# Normalise line endings for a cross-platform project.
+#   - Text files are stored with LF in the repository.
+#   - Shell scripts MUST be LF or they break inside Linux containers.
+#   - Windows batch files stay CRLF.
+* text=auto eol=lf
+*.sh  text eol=lf
+*.php text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sql text eol=lf
+*.md  text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets are never touched.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary

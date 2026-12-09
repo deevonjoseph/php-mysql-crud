@@ -1,0 +1,23 @@
+# ---- OS / editor clutter ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# ---- Local configuration & secrets ----
+.env
+config/config.local.php
+*.pem
+ca.pem
+
+# ---- Logs ----
+*.log
+logs/
+
+# ---- Composer (if ever added) ----
+/vendor/
+
+# ---- Local database / Docker volumes ----
+mysql-data/
