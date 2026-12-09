@@ -1,0 +1,48 @@
+# ============================================================================
+#  Local development stack: Apache/PHP app + MySQL 8 database.
+#
+#  Usage:
+#      docker compose up --build
+#      open http://localhost:8080
+#
+#  The database is created and seeded automatically on first boot from
+#  sql/students_db.sql. Data persists in the `mysql-data` volume; run
+#  `docker compose down -v` to wipe it and start fresh.
+# ============================================================================
+services:
+  db:
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: students_db
+    ports:
+      - "3307:3306"          # host 3307 avoids clashing with a local MySQL
+    volumes:
+      - ./sql/students_db.sql:/docker-entrypoint-initdb.d/01-students_db.sql:ro
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: .
+    environment:
+      APP_NAME: "Student Records"
+      APP_DEBUG: "true"
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: students_db
+      DB_USER: root
+      DB_PASS: root
+      DB_SSL: "false"
+    ports:
+      - "8080:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql-data:

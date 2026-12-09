@@ -1,0 +1,41 @@
+# ============================================================================
+#  Render Blueprint — one-click deploy of the PHP/MySQL CRUD application.
+#
+#  In the Render dashboard:  New +  ->  Blueprint  ->  select this repository.
+#  Render reads this file and creates the web service below.
+#
+#  Values marked `sync: false` are prompted for in the dashboard (they are the
+#  Aiven connection details — never committed to the repository).
+# ============================================================================
+services:
+  - type: web
+    name: php-mysql-crud
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: Student Records
+      - key: APP_DEBUG
+        value: "false"
+
+      # --- Database (Aiven MySQL) — filled in from the dashboard ---
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_NAME
+        value: students_db
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+
+      # Aiven requires TLS.
+      - key: DB_SSL
+        value: "true"
+      # Optional: path to a CA certificate uploaded as a Render Secret File.
+      # - key: DB_SSL_CA
+      #   value: /etc/secrets/ca.pem
