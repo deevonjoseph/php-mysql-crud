@@ -1,0 +1,9 @@
+# Defence in depth: this directory is outside the web root, but if the whole
+# project is ever served directly, block access to it.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
