@@ -10,9 +10,22 @@ and deployed to the cloud (Render + Aiven) without any code changes.
 
 ---
 
+## Live deployment
+
+- **Application (live):** https://php-mysql-crud-hv26.onrender.com
+- **Database:** [Aiven for MySQL](https://aiven.io/mysql) — managed, TLS required
+
+The app runs as a Docker web service on Render and connects to the Aiven instance
+over TLS using the environment variables in [`render.yaml`](render.yaml).
+Render's free tier sleeps after inactivity, so the first request may take ~50
+seconds to wake the instance.
+
+---
+
 ## Table of contents
 
 - [Features](#features)
+- [Live deployment](#live-deployment)
 - [Tech stack](#tech-stack)
 - [Project structure](#project-structure)
 - [The `students` table](#the-students-table)
