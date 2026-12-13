@@ -35,14 +35,18 @@ final class Student
         $pdo = Database::connection();
 
         if ($search !== '') {
+            // Positional placeholders: with emulated prepares disabled, the
+            // driver cannot reuse a single named parameter across several
+            // comparisons (that raises SQLSTATE[HY093]), so bind one for each.
             $sql = 'SELECT * FROM students
-                    WHERE first_name LIKE :q
-                       OR last_name  LIKE :q
-                       OR email      LIKE :q
-                       OR course     LIKE :q
+                    WHERE first_name LIKE ?
+                       OR last_name  LIKE ?
+                       OR email      LIKE ?
+                       OR course     LIKE ?
                     ORDER BY last_name, first_name';
             $stmt = $pdo->prepare($sql);
-            $stmt->execute([':q' => '%' . $search . '%']);
+            $term = '%' . $search . '%';
+            $stmt->execute([$term, $term, $term, $term]);
 
             return $stmt->fetchAll();
         }

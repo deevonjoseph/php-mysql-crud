@@ -26,6 +26,13 @@ if (!function_exists('env')) {
     }
 }
 
+// In production (APP_DEBUG not enabled) never render raw PHP errors or stack
+// traces to visitors — they can leak file paths and database details.
+if (env('APP_DEBUG', 'false') !== 'true') {
+    ini_set('display_errors', '0');
+    ini_set('display_startup_errors', '0');
+}
+
 if (!function_exists('app_config')) {
     /**
      * Return the application configuration array (loaded and cached once).
